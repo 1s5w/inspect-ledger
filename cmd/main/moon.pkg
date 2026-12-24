@@ -1,0 +1,7 @@
+import {
+  "1s5w/inspect-ledger" @ledger,
+  "moonbitlang/core/env",
+  "moonbitlang/core/async/fs",
+}
+
+pkgtype(kind: "executable")
