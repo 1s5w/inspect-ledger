@@ -1,0 +1,61 @@
+{
+  "devices": [
+    {
+      "id": "ZCJ-01",
+      "name": "转辙机",
+      "location": "站台端墙外",
+      "cycle_days": 30
+    },
+    {
+      "id": "JAX-01",
+      "name": "计轴设备",
+      "location": "设备机房",
+      "cycle_days": 90
+    },
+    {
+      "id": "UPS-01",
+      "name": "UPS电源",
+      "location": "设备机房",
+      "cycle_days": 30
+    },
+    {
+      "id": "LS-01",
+      "name": "联锁机柜",
+      "location": "设备机房",
+      "cycle_days": 90
+    }
+  ],
+  "inspections": [
+    {
+      "device_id": "ZCJ-01",
+      "date": "2026-12-01",
+      "item": "开程与密贴检查",
+      "result": "正常",
+      "inspector": "张工"
+    },
+    {
+      "device_id": "UPS-01",
+      "date": "2026-11-20",
+      "item": "电池电压与告警检查",
+      "result": "正常",
+      "inspector": "李工"
+    },
+    {
+      "device_id": "JAX-01",
+      "date": "2026-12-10",
+      "item": "计轴状态确认",
+      "result": "正常",
+      "inspector": "张工"
+    }
+  ],
+  "faults": [
+    {
+      "id": "F-001",
+      "device_id": "ZCJ-01",
+      "date": "2026-12-15",
+      "description": "表示杆缺口偏差",
+      "status": "处理中",
+      "closed_date": ""
+    }
+  ]
+}
