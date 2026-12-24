@@ -1,0 +1,106 @@
+// Generated file, DON'T EDIT IT
+package "1s5w/inspect-ledger"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn add_device(Ledger, Device) -> Result[Ledger, String]
+
+pub fn add_fault(Ledger, Fault) -> Result[Ledger, String]
+
+pub fn add_inspection(Ledger, Inspection) -> Result[Ledger, String]
+
+pub fn close_fault(Ledger, String, String) -> Result[Ledger, String]
+
+pub fn devices_csv(Ledger) -> String
+
+pub fn due_devices(Ledger, String, Int32) -> Array[DueItem]
+
+pub fn empty_ledger() -> Ledger
+
+pub fn faults_by_status(Ledger, String) -> Array[Fault]
+
+pub fn faults_csv(Ledger) -> String
+
+pub fn find_device(Ledger, String) -> Device?
+
+pub fn format_date(Int32) -> String
+
+pub fn inspections_csv(Ledger) -> String
+
+pub fn inspections_of(Ledger, String) -> Array[Inspection]
+
+pub fn ledger_from_json(String) -> Ledger raise
+
+pub fn ledger_to_json(Ledger) -> String
+
+pub fn parse_date(String) -> Int32?
+
+pub fn sample_ledger() -> Ledger
+
+pub fn search_devices(Ledger, String) -> Array[Device]
+
+pub fn stats(Ledger) -> Stats
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Device {
+  id : String
+  name : String
+  location : String
+  cycle_days : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DueItem {
+  device_id : String
+  device_name : String
+  last_date : String
+  next_date : String
+  overdue_days : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Fault {
+  id : String
+  device_id : String
+  date : String
+  description : String
+  status : String
+  closed_date : String
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Inspection {
+  device_id : String
+  date : String
+  item : String
+  result : String
+  inspector : String
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Ledger {
+  devices : Array[Device]
+  inspections : Array[Inspection]
+  faults : Array[Fault]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Stats {
+  device_count : Int32
+  inspection_count : Int32
+  fault_count : Int32
+  open_fault_count : Int32
+  closed_fault_count : Int32
+  abnormal_inspection_count : Int32
+}
+
+// Type aliases
+
+// Traits
